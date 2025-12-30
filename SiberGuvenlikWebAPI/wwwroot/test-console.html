@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Konsolu - Siber Guvenlik API</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .user-badge {
+            background: #22c55e;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary { background: #3b82f6; color: white; }
+        .btn-primary:hover { background: #2563eb; }
+        .btn-danger { background: #ef4444; color: white; }
+        .btn-success { background: #22c55e; color: white; }
+        .btn-warning { background: #f59e0b; color: #000; }
+        .btn-outline { background: transparent; border: 1px solid #475569; color: #94a3b8; }
+        .btn-outline:hover { background: #1e293b; }
+
+        /* Layout */
+        .layout {
+            display: flex;
+            height: calc(100vh - 73px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: #1e293b;
+            border-right: 1px solid #334155;
+            overflow-y: auto;
+        }
+
+        .sidebar-section {
+            padding: 15px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .sidebar-section h3 {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64748b;
+            margin-bottom: 10px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        .nav-item:hover { background: #334155; }
+        .nav-item.active { background: #3b82f6; color: white; }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        /* Cards */
+        .card {
+            background: #1e293b;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h2 {
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-body { padding: 20px; }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            color: #e2e8f0;
+            font-size: 14px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        /* Response Box */
+        .response-box {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 15px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .response-box.success { border-color: #22c55e; background: rgba(34, 197, 94, 0.1); }
+        .response-box.error { border-color: #ef4444; background: rgba(239, 68, 68, 0.1); }
+
+        /* Attack List */
+        .attack-list {
+            display: grid;
+            gap: 8px;
+        }
+
+        .attack-item {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .attack-item:hover {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .attack-item code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #f87171;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .stat-card .value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #3b82f6;
+        }
+
+        .stat-card .label {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 5px;
+        }
+
+        /* Token Display */
+        .token-box {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #22c55e;
+            word-break: break-all;
+            max-height: 60px;
+            overflow-y: auto;
+        }
+
+        /* Hidden sections */
+        .section { display: none; }
+        .section.active { display: block; }
+
+        /* Buttons row */
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        /* Status indicator */
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+        }
+        .status-dot.online { background: #22c55e; }
+        .status-dot.offline { background: #ef4444; }
+
+        /* Progress */
+        .progress-bar {
+            background: #334155;
+            border-radius: 4px;
+            height: 8px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-bar .fill {
+            background: #3b82f6;
+            height: 100%;
+            transition: width 0.3s;
+        }
+        </style>
+    </head>
+    <body>
+        <header class="header">
+            <h1>Siber Guvenlik Test Konsolu</h1>
+            <div class="header-actions">
+                <span id="userBadge" class="user-badge" style="display:none;"></span>
+                <button class="btn btn-outline" onclick="location.href='/scalar/v1'">API Docs</button>
+                <button class="btn btn-outline" onclick="location.href='/login.html'">Giris</button>
+            </div>
+        </header>
+
+        <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>API Durumu</h3>
+                <div id="apiStatus">
+                    <span class="status-dot"></span> Kontrol ediliyor...
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Token</h3>
+                <div class="token-box" id="tokenDisplay">Token yok - Giris yapin</div>
+                <button class="btn btn-outline" style="width:100%; margin-top:10px;" onclick="copyToken()">Kopyala</button>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Testler</h3>
+                <div class="nav-item active" onclick="showSection('auth')">Authentication</div>
+                <div class="nav-item" onclick="showSection('sql')">SQL Injection</div>
+                <div class="nav-item" onclick="showSection('xss')">XSS</div>
+                <div class="nav-item" onclick="showSection('rate')">Rate Limiting</div>
+                <div class="nav-item" onclick="showSection('secure')">Guvenli Veriler</div>
+                <div class="nav-item" onclick="showSection('summary')">Ozet</div>
+            </div>
+        </aside>
+
+        <main class="main">
+            <div class="content">
+                <!-- AUTH SECTION -->
+                <div id="section-auth" class="section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="value">JWT</div>
+                            <div class="label">Token Tipi</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="value">HS256</div>
+                            <div class="label">Algoritma</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="value">60dk</div>
+                            <div class="label">Gecerlilik</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="value">BCrypt</div>
+                            <div class="label">Sifre Hash</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Giris Yap</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label>Kullanici Adi</label>
+                                <input type="text" id="loginUsername" value="admin" placeholder="admin veya user">
+                            </div>
+                            <div class="form-group">
+                                <label>Sifre</label>
+                                <input type="password" id="loginPassword" value="Admin123" placeholder="Admin123 veya User123">
+                            </div>
+                            <div class="btn-row">
+                                <button class="btn btn-primary" onclick="login()">Giris Yap</button>
+                                <button class="btn btn-danger" onclick="bruteForceTest()">Brute Force Test</button>
+                            </div>
+                            <div id="loginResponse" class="response-box" style="margin-top:15px;"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Kullanici Bilgisi</h2>
+                        </div>
+                        <div class="card-body">
+                            <button class="btn btn-primary" onclick="getUserInfo()">Bilgileri Getir</button>
+                            <div id="userInfoResponse" class="response-box" style="margin-top:15px;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SQL INJECTION SECTION -->
+                <div id="section-sql" class="section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>SQL Injection Testleri</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label>SQL Pattern</label>
+                                <input type="text" id="sqlInput" value="' OR '1'='1" placeholder="SQL injection pattern">
+                            </div>
+                            <button class="btn btn-danger" onclick="testSql()">Test Et</button>
+                            
+                            <h4 style="margin: 20px 0 10px; color: #94a3b8;">Hazir Saldiri Patternleri</h4>
+                            <div class="attack-list">
+                                <div class="attack-item" onclick="testSqlPattern(`' OR '1'='1`)">
+                                    <span>Classic Bypass</span>
+                                    <code>' OR '1'='1</code>
+                                </div>
+                                <div class="attack-item" onclick="testSqlPattern(`'; DROP TABLE users--`)">
+                                    <span>Drop Table</span>
+                                    <code>'; DROP TABLE users--</code>
+                                </div>
+                                <div class="attack-item" onclick="testSqlPattern(`UNION SELECT * FROM users`)">
+                                    <span>Union Select</span>
+                                    <code>UNION SELECT *</code>
+                                </div>
+                                <div class="attack-item" onclick="testSqlPattern(`admin'--`)">
+                                    <span>Comment Injection</span>
+                                    <code>admin'--</code>
+                                </div>
+                                <div class="attack-item" onclick="testSqlPattern(`1=1`)">
+                                    <span>Boolean Based</span>
+                                    <code>1=1</code>
+                                </div>
+                            </div>
+                            <div id="sqlResponse" class="response-box" style="margin-top:15px;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- XSS SECTION -->
+                <div id="section-xss" class="section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>XSS Testleri</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label>XSS Payload</label>
+                                <input type="text" id="xssInput" value="<script>alert('XSS')</script>" placeholder="XSS payload">
+                            </div>
+                            <button class="btn btn-danger" onclick="testXss()">Test Et</button>
+                            
+                            <h4 style="margin: 20px 0 10px; color: #94a3b8;">Hazir XSS Patternleri</h4>
+                            <div class="attack-list">
+                                <div class="attack-item" onclick="testXssPattern(`<script>alert('XSS')</script>`)">
+                                    <span>Script Tag</span>
+                                    <code>&lt;script&gt;alert&lt;/script&gt;</code>
+                                </div>
+                                <div class="attack-item" onclick="testXssPattern(`<img src=x onerror=alert(1)>`)">
+                                    <span>Img Onerror</span>
+                                    <code>&lt;img onerror&gt;</code>
+                                </div>
+                                <div class="attack-item" onclick="testXssPattern(`javascript:alert(1)`)">
+                                    <span>JS Protocol</span>
+                                    <code>javascript:</code>
+                                </div>
+                                <div class="attack-item" onclick="testXssPattern(`<iframe src='evil.com'></iframe>`)">
+                                    <span>Iframe</span>
+                                    <code>&lt;iframe&gt;</code>
+                                </div>
+                            </div>
+                            <div id="xssResponse" class="response-box" style="margin-top:15px;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RATE LIMITING SECTION -->
+                <div id="section-rate" class="section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Rate Limiting Testi</h2>
+                        </div>
+                        <div class="card-body">
+                            <p style="color: #94a3b8; margin-bottom: 15px;">
+                                API Limitleri: 30 istek/dakika (genel), 5 istek/dakika (login)
+                            </p>
+                            <div class="form-group">
+                                <label>Istek Sayisi</label>
+                                <input type="number" id="rateCount" value="35" min="1" max="100">
+                            </div>
+                            <div class="btn-row">
+                                <button class="btn btn-danger" onclick="testRateLimit()">Testi Baslat</button>
+                                <button class="btn btn-outline" onclick="stopRateLimit()">Durdur</button>
+                            </div>
+                            <div id="rateProgress" style="margin-top:15px;"></div>
+                            <div class="progress-bar" style="display:none;" id="rateProgressBar">
+                                <div class="fill" style="width:0%"></div>
+                            </div>
+                            <div id="rateResponse" class="response-box" style="margin-top:15px;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECURE DATA SECTION -->
+                <div id="section-secure" class="section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Role-Based Authorization</h2>
+                        </div>
+                        <div class="card-body">
+                            <p style="color: #94a3b8; margin-bottom: 15px;">
+                                Farkli yetki seviyelerini test edin. Admin ve User rolleri icin farkli erisim haklari.
+                            </p>
+                            <div class="btn-row">
+                                <button class="btn btn-primary" onclick="getPublicData()">Public Data</button>
+                                <button class="btn btn-success" onclick="getUserData()">User Data</button>
+                                <button class="btn btn-danger" onclick="getAdminData()">Admin Data</button>
+                            </div>
+                            <div id="secureResponse" class="response-box" style="margin-top:15px;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUMMARY SECTION -->
+                <div id="section-summary" class="section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Guvenlik Ozeti</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="btn-row">
+                                <button class="btn btn-primary" onclick="getSecuritySummary()">Ozeti Getir</button>
+                                <button class="btn btn-success" onclick="healthCheck()">Health Check</button>
+                            </div>
+                            <div id="summaryResponse" class="response-box" style="margin-top:15px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const API_URL = window.location.origin;
+        let rateLimitRunning = false;
+
+        // Sayfa yuklendiginde
+        document.addEventListener('DOMContentLoaded', () => {
+            checkApiStatus();
+            loadToken();
+        });
+
+        function loadToken() {
+            const token = localStorage.getItem('jwt_token');
+            const userInfo = localStorage.getItem('user_info');
+            
+            if (token) {
+                document.getElementById('tokenDisplay').textContent = token.substring(0, 50) + '...';
+                if (userInfo) {
+                    const user = JSON.parse(userInfo);
+                    const badge = document.getElementById('userBadge');
+                    badge.textContent = user.username + ' (' + user.role + ')';
+                    badge.style.display = 'inline-block';
+                }
+            }
+        }
+
+        async function checkApiStatus() {
+            const statusEl = document.getElementById('apiStatus');
+            try {
+                const response = await fetch(`${API_URL}/api/auth/health`);
+                if (response.ok) {
+                    statusEl.innerHTML = '<span class="status-dot online"></span> API Aktif';
+                } else {
+                    statusEl.innerHTML = '<span class="status-dot offline"></span> API Hatali';
+                }
+            } catch (error) {
+                statusEl.innerHTML = '<span class="status-dot offline"></span> Baglanti Yok';
+            }
+        }
+
+        function showSection(name) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById('section-' + name).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function showResponse(elementId, data, isError = false) {
+            const el = document.getElementById(elementId);
+            el.className = 'response-box ' + (isError ? 'error' : 'success');
+            el.textContent = typeof data === 'object' ? JSON.stringify(data, null, 2) : data;
+        }
+
+        function getToken() {
+            return localStorage.getItem('jwt_token') || '';
+        }
+
+        function copyToken() {
+            const token = getToken();
+            if (token) {
+                navigator.clipboard.writeText(token);
+                alert('Token kopyalandi!');
+            }
+        }
+
+        async function login() {
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                const response = await fetch(`${API_URL}/api/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem('jwt_token', data.token);
+                    localStorage.setItem('user_info', JSON.stringify(data.user));
+                    document.getElementById('tokenDisplay').textContent = data.token.substring(0, 50) + '...';
+                    
+                    const badge = document.getElementById('userBadge');
+                    badge.textContent = data.user.username + ' (' + data.user.role + ')';
+                    badge.style.display = 'inline-block';
+                    
+                    showResponse('loginResponse', { success: true, message: 'Giris basarili!', user: data.user });
+                } else {
+                    showResponse('loginResponse', data, true);
+                }
+            } catch (error) {
+                showResponse('loginResponse', { error: error.message }, true);
+            }
+        }
+
+        async function bruteForceTest() {
+            showResponse('loginResponse', 'Brute force testi baslatiliyor...');
+            
+            for (let i = 1; i <= 6; i++) {
+                try {
+                    const response = await fetch(`${API_URL}/api/auth/login`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ username: 'admin', password: 'wrong' + i })
+                    });
+
+                    if (response.status === 429) {
+                        showResponse('loginResponse', { 
+                            success: true, 
+                            message: 'Rate limiting calisiyor! ' + i + '. denemede engellendi.',
+                            status: 429 
+                        });
+                        return;
+                    }
+                } catch (error) {
+                    console.error(error);
+                }
+                await new Promise(r => setTimeout(r, 200));
+            }
+            showResponse('loginResponse', { message: '6 deneme yapildi, rate limit tetiklenmedi' });
+        }
+
+        async function getUserInfo() {
+            const token = getToken();
+            if (!token) {
+                showResponse('userInfoResponse', { error: 'Once giris yapin!' }, true);
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/api/auth/me`, {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await response.json();
+                showResponse('userInfoResponse', data, !response.ok);
+            } catch (error) {
+                showResponse('userInfoResponse', { error: error.message }, true);
+            }
+        }
+
+        async function testSql() {
+            const pattern = document.getElementById('sqlInput').value;
+            await testSqlPattern(pattern);
+        }
+
+        async function testSqlPattern(pattern) {
+            document.getElementById('sqlInput').value = pattern;
+            try {
+                const response = await fetch(`${API_URL}/api/securitydemo/sql-test?query=${encodeURIComponent(pattern)}`);
+                const data = await response.json();
+                
+                if (response.status === 400) {
+                    showResponse('sqlResponse', { 
+                        blocked: true, 
+                        message: 'SQL Injection ENGELLENDI!',
+                        pattern: pattern,
+                        response: data 
+                    });
+                } else {
+                    showResponse('sqlResponse', data);
+                }
+            } catch (error) {
+                showResponse('sqlResponse', { error: error.message }, true);
+            }
+        }
+
+        async function testXss() {
+            const pattern = document.getElementById('xssInput').value;
+            await testXssPattern(pattern);
+        }
+
+        async function testXssPattern(pattern) {
+            document.getElementById('xssInput').value = pattern;
+            try {
+                const response = await fetch(`${API_URL}/api/securitydemo/xss-test?input=${encodeURIComponent(pattern)}`);
+                const data = await response.json();
+                
+                if (response.status === 400) {
+                    showResponse('xssResponse', { 
+                        blocked: true, 
+                        message: 'XSS Saldirisi ENGELLENDI!',
+                        payload: pattern,
+                        response: data 
+                    });
+                } else {
+                    showResponse('xssResponse', data);
+                }
+            } catch (error) {
+                showResponse('xssResponse', { error: error.message }, true);
+            }
+        }
+
+        async function testRateLimit() {
+            const count = parseInt(document.getElementById('rateCount').value);
+            rateLimitRunning = true;
+            
+            const progressBar = document.getElementById('rateProgressBar');
+            const progressFill = progressBar.querySelector('.fill');
+            progressBar.style.display = 'block';
+            
+            let blocked = 0;
+            let success = 0;
+
+            for (let i = 1; i <= count && rateLimitRunning; i++) {
+                try {
+                    const response = await fetch(`${API_URL}/api/securitydemo/rate-limit-test`);
+                    
+                    if (response.status === 429) {
+                        blocked++;
+                        showResponse('rateResponse', {
+                            message: 'Rate Limiting CALISIYOR!',
+                            totalRequests: i,
+                            successful: success,
+                            blocked: blocked
+                        });
+                        break;
+                    } else {
+                        success++;
+                    }
+
+                    document.getElementById('rateProgress').textContent = 
+                        `Ilerleme: ${i}/${count} | Basarili: ${success} | Engellenen: ${blocked}`;
+                    progressFill.style.width = (i / count * 100) + '%';
+                    
+                    await new Promise(r => setTimeout(r, 100));
+                } catch (error) {
+                    console.error(error);
+                }
+            }
+
+            rateLimitRunning = false;
+        }
+
+        function stopRateLimit() {
+            rateLimitRunning = false;
+            showResponse('rateResponse', 'Test durduruldu');
+        }
+
+        async function getPublicData() {
+            const token = getToken();
+            if (!token) {
+                showResponse('secureResponse', { error: 'Once giris yapin!' }, true);
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/api/securedata/public-data`, {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await response.json();
+                showResponse('secureResponse', data, !response.ok);
+            } catch (error) {
+                showResponse('secureResponse', { error: error.message }, true);
+            }
+        }
+
+        async function getUserData() {
+            const token = getToken();
+            if (!token) {
+                showResponse('secureResponse', { error: 'Once giris yapin!' }, true);
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/api/securedata/user-data`, {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await response.json();
+                showResponse('secureResponse', data, !response.ok);
+            } catch (error) {
+                showResponse('secureResponse', { error: error.message }, true);
+            }
+        }
+
+        async function getAdminData() {
+            const token = getToken();
+            if (!token) {
+                showResponse('secureResponse', { error: 'Once giris yapin!' }, true);
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/api/securedata/admin-data`, {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await response.json();
+                
+                if (response.status === 403) {
+                    showResponse('secureResponse', { 
+                        blocked: true,
+                        message: 'Authorization CALISIYOR! Admin yetkisi gerekli.',
+                        response: data 
+                    });
+                } else {
+                    showResponse('secureResponse', data, !response.ok);
+                }
+            } catch (error) {
+                showResponse('secureResponse', { error: error.message }, true);
+            }
+        }
+
+        async function getSecuritySummary() {
+            try {
+                const response = await fetch(`${API_URL}/api/securitydemo/security-summary`);
+                const data = await response.json();
+                showResponse('summaryResponse', data);
+            } catch (error) {
+                showResponse('summaryResponse', { error: error.message }, true);
+            }
+        }
+
+        async function healthCheck() {
+            try {
+                const response = await fetch(`${API_URL}/api/auth/health`);
+                const data = await response.json();
+                showResponse('summaryResponse', { status: 'API Aktif', ...data });
+            } catch (error) {
+                showResponse('summaryResponse', { error: error.message }, true);
+            }
+        }
+    </script>
+</body>
+</html>

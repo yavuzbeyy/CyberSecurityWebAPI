@@ -1,0 +1,188 @@
+[
+  {
+    "ContainingType": "SiberGuvenlikWebAPI.Controllers.AuthController",
+    "Method": "Health",
+    "RelativePath": "api/Auth/health",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SiberGuvenlikWebAPI.Controllers.AuthController",
+    "Method": "Login",
+    "RelativePath": "api/Auth/login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "SiberGuvenlikWebAPI.Models.LoginRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SiberGuvenlikWebAPI.Controllers.AuthController",
+    "Method": "GetUserInfo",
+    "RelativePath": "api/Auth/me",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SiberGuvenlikWebAPI.Controllers.AuthController",
+    "Method": "Register",
+    "RelativePath": "api/Auth/register",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "SiberGuvenlikWebAPI.Models.RegisterRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SiberGuvenlikWebAPI.Controllers.SecureDataController",
+    "Method": "GetAdminData",
+    "RelativePath": "api/SecureData/admin-data",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SiberGuvenlikWebAPI.Controllers.SecureDataController",
+    "Method": "CriticalOperation",
+    "RelativePath": "api/SecureData/critical-operation/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SiberGuvenlikWebAPI.Controllers.SecureDataController",
+    "Method": "GetPublicData",
+    "RelativePath": "api/SecureData/public-data",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SiberGuvenlikWebAPI.Controllers.SecureDataController",
+    "Method": "SecureUpload",
+    "RelativePath": "api/SecureData/secure-upload",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "SiberGuvenlikWebAPI.Controllers.SecureDataRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SiberGuvenlikWebAPI.Controllers.SecureDataController",
+    "Method": "GetUserData",
+    "RelativePath": "api/SecureData/user-data",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SiberGuvenlikWebAPI.Controllers.SecurityDemoController",
+    "Method": "CsrfInfo",
+    "RelativePath": "api/SecurityDemo/csrf-info",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SiberGuvenlikWebAPI.Controllers.SecurityDemoController",
+    "Method": "MitmTest",
+    "RelativePath": "api/SecurityDemo/mitm-test",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SiberGuvenlikWebAPI.Controllers.SecurityDemoController",
+    "Method": "RateLimitTest",
+    "RelativePath": "api/SecurityDemo/rate-limit-test",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SiberGuvenlikWebAPI.Controllers.SecurityDemoController",
+    "Method": "SecuritySummary",
+    "RelativePath": "api/SecurityDemo/security-summary",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SiberGuvenlikWebAPI.Controllers.SecurityDemoController",
+    "Method": "SqlTest",
+    "RelativePath": "api/SecurityDemo/sql-test",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "query",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SiberGuvenlikWebAPI.Controllers.SecurityDemoController",
+    "Method": "XssTest",
+    "RelativePath": "api/SecurityDemo/xss-test",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "input",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

@@ -1,0 +1,6 @@
+wwwroot\index.html
+wwwroot\login.html
+wwwroot\test-console.html
+C:\Users\yavuz\source\repos\SiberGuvenlikWebAPI\SiberGuvenlikWebAPI\wwwroot\index.html
+C:\Users\yavuz\source\repos\SiberGuvenlikWebAPI\SiberGuvenlikWebAPI\wwwroot\login.html
+C:\Users\yavuz\source\repos\SiberGuvenlikWebAPI\SiberGuvenlikWebAPI\wwwroot\test-console.html
